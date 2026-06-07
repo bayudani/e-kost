@@ -1,11 +1,17 @@
-<div class="space-y-4 sm:space-y-6 max-w-7xl mx-auto w-full p-4 sm:p-6 lg:p-8">
+<div class="space-y-6 max-w-7xl mx-auto w-full">
     @section('page_title', 'Kelola Pengguna')
 
     <!-- Header Section -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 lg:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-5">
-        <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Kelola Pengguna</h2>
-            <p class="text-slate-500 text-xs sm:text-sm mt-1 sm:mt-1.5 font-medium">Pantau data akun Admin, Penjual, dan Pembeli yang terdaftar.</p>
+    <div class="page-header">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h2>Kelola Pengguna</h2>
+                <p>Pantau data akun Admin, Penjual, dan Pembeli yang terdaftar.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-400 bg-white/50 px-3 py-1.5 rounded-lg border border-slate-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Total: {{ $users->total() }} pengguna
+            </div>
         </div>
     </div>
 
@@ -25,10 +31,10 @@
     @endif
 
     <!-- Table Section -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="table-container">
         <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left border-collapse whitespace-nowrap min-w-[800px]">
-                <thead class="bg-slate-50/80 border-b border-slate-200">
+                <thead class="table-header">
                     <tr class="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                         <th class="px-4 sm:px-6 py-3 sm:py-4 w-20">ID</th>
                         <th class="px-4 sm:px-6 py-3 sm:py-4">Pengguna</th>
@@ -39,53 +45,55 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($users as $user)
-                        <tr wire:key="user-{{ $user->id }}" class="hover:bg-slate-50/80 transition-colors group">
-                            <td class="px-4 sm:px-6 py-3 sm:py-4 text-xs font-bold text-slate-400">
-                                #{{ str_pad($user->id, 4, '0', STR_PAD_LEFT) }}
+                        <tr wire:key="user-{{ $user->id }}" class="table-row">
+                            <td class="px-4 sm:px-6 py-3 sm:py-4">
+                                <span class="text-xs font-bold text-slate-400 bg-slate-100/80 px-2 py-1 rounded-md border border-slate-200">#{{ str_pad($user->id, 4, '0', STR_PAD_LEFT) }}</span>
                             </td>
-                            <td class="px-4 sm:px-6 py-3 sm:py-4 flex items-center gap-3 sm:gap-4">
-                                <!-- Avatar Inisial -->
-                                <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center font-bold text-slate-600 shadow-inner border border-slate-200 flex-shrink-0">
-                                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                            <td class="px-4 sm:px-6 py-3 sm:py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-md flex-shrink-0">
+                                        {{ strtoupper(substr($user->name, 0, 1)) }}
+                                    </div>
+                                    <span class="font-semibold text-slate-800 text-sm">{{ $user->name }}</span>
                                 </div>
-                                <span class="font-semibold text-slate-800 text-sm">{{ $user->name }}</span>
                             </td>
                             <td class="px-4 sm:px-6 py-3 sm:py-4">
                                 <span class="text-sm font-medium text-slate-500">{{ $user->email }}</span>
                             </td>
                             <td class="px-4 sm:px-6 py-3 sm:py-4">
-                                <!-- Badge Role -->
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider border shadow-sm
+                                <span class="status-badge
                                     {{ $user->role === 'admin' ? 'bg-purple-50 text-purple-700 border-purple-200' : '' }}
                                     {{ $user->role === 'penjual' ? 'bg-blue-50 text-blue-700 border-blue-200' : '' }}
                                     {{ $user->role === 'pembeli' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : '' }}">
+                                    <span class="badge-dot
+                                        {{ $user->role === 'admin' ? 'bg-purple-500' : '' }}
+                                        {{ $user->role === 'penjual' ? 'bg-blue-500' : '' }}
+                                        {{ $user->role === 'pembeli' ? 'bg-emerald-500' : '' }}"></span>
                                     {{ $user->role }}
                                 </span>
                             </td>
                             <td class="px-4 sm:px-6 py-3 sm:py-4">
-                                <div class="flex items-center justify-center gap-1.5 sm:gap-2">
-                                    <!-- Tombol Detail (Mata) -->
-                                    <button wire:click="viewUser({{ $user->id }})" class="p-1.5 sm:p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors" title="Lihat Detail">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button wire:click="viewUser({{ $user->id }})" class="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all" title="Lihat Detail">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
                                         </svg>
                                     </button>
-                                    <!-- Tombol Delete -->
-                                    <button wire:click="deleteUser({{ $user->id }})" wire:confirm="Yakin mau hapus data user ini secara permanen?" class="p-1.5 sm:p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors" title="Hapus Akun">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    <button wire:click="deleteUser({{ $user->id }})" wire:confirm="Yakin mau hapus data user ini secara permanen?" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all" title="Hapus Akun">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                     </button>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-4 sm:px-6 py-12 sm:py-16 text-center">
-                                <div class="flex flex-col items-center justify-center space-y-3">
-                                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-slate-50 rounded-full flex items-center justify-center text-slate-300 mb-1 sm:mb-2">
-                                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            <td colspan="5" class="px-4 sm:px-6 py-16 text-center">
+                                <div class="empty-state">
+                                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-slate-300 mb-4 shadow-sm border border-slate-200">
+                                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                                     </div>
-                                    <p class="text-slate-500 font-medium text-xs sm:text-sm">Belum ada data pengguna yang terdaftar.</p>
+                                    <p class="text-slate-500 font-medium text-sm">Belum ada data pengguna yang terdaftar.</p>
                                 </div>
                             </td>
                         </tr>
@@ -94,9 +102,8 @@
             </table>
         </div>
 
-        <!-- Pagination -->
         @if ($users->hasPages())
-            <div class="px-4 sm:px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+            <div class="px-4 sm:px-6 py-4 border-t border-slate-100 bg-gradient-to-r from-slate-50 to-white">
                 {{ $users->links() }}
             </div>
         @endif
