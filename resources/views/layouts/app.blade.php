@@ -92,7 +92,7 @@
             <footer class="border-t border-slate-200/60 bg-white/50 backdrop-blur-sm py-4 px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
                     <span>&copy; {{ date('Y') }} {{ config('app.name', 'KostPlace') }}. All rights reserved.</span>
-                    <span>Built with <span class="text-rose-400">&hearts;</span> for final project</span>
+                    {{-- <span>Built with <span class="text-rose-400">&hearts;</span> for final project</span> --}}
                 </div>
             </footer>
 
