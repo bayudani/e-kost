@@ -25,7 +25,7 @@
     <!-- SIDEBAR UTAMA -->
     <aside 
         :class="isOpen ? 'translate-x-0' : '-translate-x-full'"
-        class="w-72 min-h-screen bg-[#F4F7FB] border-r  flex flex-col fixed top-0 left-0 z-50 shadow-xl  transition-transform duration-300 md:translate-x-0">
+        class="w-72 min-h-screen bg-[#EFF6FF] border-r  flex flex-col fixed top-0 left-0 z-50 shadow-xl  transition-transform duration-300 md:translate-x-0">
         
         <!-- Header Logo -->
         <div class="h-20 flex items-center px-6 border-b border-slate-200/60 flex-shrink-0">

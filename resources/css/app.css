@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#F4F7FB];
+    @apply bg-[#EFF6FF];
   }
 }
 
@@ -14,7 +14,7 @@
   }
 
   .glass-header {
-    @apply bg-[#F4F7FB] backdrop-blur-xl border-b border-slate-200/60 shadow-sm;
+    @apply bg-[#EFF6FF] backdrop-blur-xl border-b border-slate-200/60 shadow-sm;
   }
 
   .card {
