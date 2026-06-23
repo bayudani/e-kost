@@ -4,7 +4,7 @@
 
     <div class="flex flex-col md:flex-row h-full md:gap-6 relative">
         
-        <div class="w-full md:w-[35%] lg:w-1/3 bg-white md:rounded-2xl md:shadow-sm md:border border-slate-200 flex-col h-full overflow-hidden {{ ($selectedBarangId && $receiverId) ? 'hidden md:flex' : 'flex' }}">
+        <div class="w-full md:w-[35%] lg:w-1/3 bg-white md:rounded-2xl md:shadow-md md:border border-slate-200 flex-col h-full overflow-hidden {{ ($selectedBarangId && $receiverId) ? 'hidden md:flex' : 'flex' }}">
             
             <div class="glass-header px-5 py-5 border-b border-slate-100 flex-shrink-0">
                 <h2 class="text-lg font-bold text-slate-800 tracking-tight">
@@ -69,7 +69,7 @@
             </div>
         </div>
 
-        <div class="flex-1 w-full md:w-[65%] lg:w-2/3 bg-white md:rounded-2xl md:shadow-sm md:border border-slate-200 flex-col h-full overflow-hidden relative {{ ($selectedBarangId && $receiverId) ? 'flex' : 'hidden md:flex' }}" wire:ignore.self>
+        <div class="flex-1 w-full md:w-[65%] lg:w-2/3 bg-white md:rounded-2xl md:shadow-md md:border border-slate-200 flex-col h-full overflow-hidden relative {{ ($selectedBarangId && $receiverId) ? 'flex' : 'hidden md:flex' }}" wire:ignore.self>
             
             <div wire:loading class="absolute inset-0 bg-white/60 z-50 flex flex-col items-center justify-center backdrop-blur-sm">
                 <div class="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-3 shadow-md"></div>

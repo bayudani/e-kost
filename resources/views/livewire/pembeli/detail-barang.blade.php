@@ -68,7 +68,7 @@
                         </p>
                     </div>
 
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-4 mb-8 sm:mb-0">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-md flex items-center justify-between gap-4 mb-8 sm:mb-0">
                         <div class="flex items-center gap-3.5">
                             <div class="h-12 w-12 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center text-blue-600 font-bold text-xl border border-blue-200 shadow-inner">
                                 {{ strtoupper(substr($barang->user->name ?? 'U', 0, 1)) }}

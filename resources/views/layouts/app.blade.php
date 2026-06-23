@@ -60,7 +60,7 @@
             @if(auth()->user()->role === 'penjual')
             @if (empty(auth()->user()->no_hp) || empty(auth()->user()->no_rekening) || empty(auth()->user()->atas_nama))
                 <div class="mx-4 sm:mx-6 lg:mx-8 mt-20">
-                    <div class="bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200 p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between shadow-sm gap-4">
+                    <div class="bg-gradient-to-r from-rose-50 to-orange-50 border border-rose-200 p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between shadow-md gap-4">
                         <div class="flex items-start md:items-center gap-3 md:gap-4">
                             <div class="p-2 bg-rose-100 rounded-full flex-shrink-0">
                                 <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,7 +89,7 @@
             </main>
 
             <!-- Footer -->
-            <footer class="border-t border-slate-200/60 bg-white/50 backdrop-blur-sm py-4 px-4 sm:px-6 lg:px-8">
+            <footer class="border-t border-slate-200/60 bg-white/80 backdrop-blur-sm py-4 px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
                     <span>&copy; {{ date('Y') }} {{ config('app.name', 'KostPlace') }}. All rights reserved.</span>
                     {{-- <span>Built with <span class="text-rose-400">&hearts;</span> for final project</span> --}}

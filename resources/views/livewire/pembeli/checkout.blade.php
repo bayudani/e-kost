@@ -15,7 +15,7 @@
                     <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     Ringkasan Barang
                 </h3>
-                <div class="flex flex-col sm:flex-row gap-5 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+                <div class="flex flex-col sm:flex-row gap-5 p-5 bg-white border border-slate-200 rounded-2xl shadow-md">
                     <div class="w-24 h-24 sm:w-28 sm:h-28 bg-slate-50 rounded-xl border border-slate-100 overflow-hidden flex-shrink-0">
                         @if($barang->foto)
                             <img src="{{ asset('storage/'.$barang->foto) }}" alt="{{ $barang->nama_barang }}" class="w-full h-full object-cover">

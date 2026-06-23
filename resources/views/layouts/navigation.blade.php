@@ -1,4 +1,4 @@
-<header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+<header class="bg-[#F4F7FB] backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40 shadow-md">
     <div class="flex items-center justify-between px-8 py-4">
         <div>
             @if (isset($header))
@@ -8,7 +8,7 @@
             @else
                 <h2 class="font-bold text-xl text-slate-800 leading-tight">Dashboard</h2>
             @endif
-        </div>  
+        </div>
         
         <!-- User Profile Info -->
         <div class="flex items-center gap-4">

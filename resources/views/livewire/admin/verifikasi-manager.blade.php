@@ -80,7 +80,7 @@
                     <div class="w-24 flex flex-col items-end">
                         <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Bukti</p>
                         <div wire:click="openVerifikasi({{ $item->id }})" 
-                             class="w-full aspect-[3/4] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden cursor-zoom-in relative group/image shadow-sm" title="Klik untuk perbesar bukti transfer">
+                             class="w-full aspect-[3/4] bg-slate-100 rounded-xl border border-slate-200 overflow-hidden cursor-zoom-in relative group/image shadow-md" title="Klik untuk perbesar bukti transfer">
                             @if($item->bukti_transfer)
                                 <img src="{{ asset('storage/' . $item->bukti_transfer) }}" alt="Bukti TF" class="w-full h-full object-cover transition-transform duration-500 group-hover/image:scale-110">
                                 <div class="absolute inset-0 bg-blue-900/40 hidden group-hover/image:flex items-center justify-center transition-all backdrop-blur-[1px]">
@@ -152,7 +152,7 @@
                     </button>
                 </div>
 
-                <div class="p-4 sm:p-6 overflow-y-auto bg-slate-100/50 flex-1 flex items-center justify-center">
+                <div class="p-4 sm:p-6 overflow-y-auto bg-slate-50 flex-1 flex items-center justify-center">
                     @if($bukti_url)
                         <img src="{{ asset('storage/' . $bukti_url) }}" alt="Bukti Transfer Zoom" class="max-w-full rounded-xl shadow-sm border border-slate-200 object-contain max-h-[60vh]">
                     @else

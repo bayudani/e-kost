@@ -115,7 +115,7 @@
             <div class="bg-white rounded-2xl shadow-xl w-full max-w-md flex flex-col animate-in fade-in zoom-in-95 duration-200">
                 
                 <!-- Header Modal -->
-                <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl">
+                <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50 rounded-t-2xl">
                     <h3 class="text-base sm:text-lg font-bold text-slate-800">Detail Pengguna</h3>
                     <button wire:click="closeModal" class="p-1.5 sm:p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -177,7 +177,7 @@
                 </div>
 
                 <!-- Footer Modal (Tutup) -->
-                <div class="px-5 py-4 border-t border-slate-100 bg-slate-50/80 rounded-b-2xl">
+                <div class="px-5 py-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl">
                     <button type="button" wire:click="closeModal" class="w-full py-2.5 px-4 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold rounded-xl transition-colors text-sm shadow-sm">
                         Tutup Jendela
                     </button>

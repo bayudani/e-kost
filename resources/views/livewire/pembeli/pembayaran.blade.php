@@ -11,7 +11,7 @@
 
         <div class="p-6 sm:p-8">
             @if($transaksi->status_transaksi === 'Dibatalkan')
-                <div class="text-center p-8 sm:p-12 bg-rose-50 rounded-2xl border border-rose-200 shadow-sm animate-in zoom-in-95 duration-300">
+                <div class="text-center p-8 sm:p-12 bg-rose-50 rounded-2xl border border-rose-200 shadow-md animate-in zoom-in-95 duration-300">
                     <div class="w-20 h-20 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
@@ -20,7 +20,7 @@
                 </div>
 
             @elseif($transaksi->status_transaksi === 'Menunggu Verifikasi')
-                <div class="text-center p-8 sm:p-12 bg-blue-50 rounded-2xl border border-blue-200 shadow-sm animate-in zoom-in-95 duration-300">
+                <div class="text-center p-8 sm:p-12 bg-blue-50 rounded-2xl border border-blue-200 shadow-md animate-in zoom-in-95 duration-300">
                     <div class="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
                         <svg class="w-10 h-10 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     </div>
@@ -34,7 +34,7 @@
                 </div>
 
             @elseif(in_array($transaksi->status_transaksi, ['Diverifikasi', 'Diproses', 'Selesai']))
-                <div class="text-center p-8 sm:p-12 bg-emerald-50 rounded-2xl border border-emerald-200 shadow-sm animate-in zoom-in-95 duration-300">
+                <div class="text-center p-8 sm:p-12 bg-emerald-50 rounded-2xl border border-emerald-200 shadow-md animate-in zoom-in-95 duration-300">
                     <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5 shadow-inner">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                     </div>
@@ -49,7 +49,7 @@
 
             @elseif($transaksi->status_transaksi === 'Menunggu Pembayaran')
                 @if($transaksi->metode_pembayaran === 'COD')
-                    <div class="p-8 sm:p-10 bg-emerald-50 rounded-2xl border border-emerald-200 text-center shadow-sm">
+                    <div class="p-8 sm:p-10 bg-emerald-50 rounded-2xl border border-emerald-200 text-center shadow-md">
                         <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-5">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
@@ -90,7 +90,7 @@
                                     let s = Math.floor((diff % (1000 * 60)) / 1000);
                                     this.remaining = `${h}j ${m}m ${s}d`;
                                 }
-                            }" class="bg-amber-50 px-5 py-4 rounded-xl flex items-center justify-between border border-amber-200 shadow-sm relative overflow-hidden">
+                            }" class="bg-amber-50 px-5 py-4 rounded-xl flex items-center justify-between border border-amber-200 shadow-md relative overflow-hidden">
                             <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-amber-400"></div>
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -99,7 +99,7 @@
                             <span class="text-lg font-black text-amber-600 tracking-wider font-mono bg-white px-3 py-1 rounded-lg border border-amber-100 shadow-sm" x-text="remaining"></span>
                         </div>
 
-                        <div class="bg-blue-50/50 p-6 sm:p-8 rounded-2xl border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+                        <div class="bg-blue-50/50 p-6 sm:p-8 rounded-2xl border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
                             <div class="text-center sm:text-left">
                                 <p class="text-[11px] font-bold text-blue-500 uppercase tracking-widest mb-1.5">Transfer Bank Rekber</p>
                                 <h3 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight mb-1">BCA - 1234567890</h3>
