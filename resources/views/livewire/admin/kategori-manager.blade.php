@@ -16,13 +16,6 @@
         </button>
     </div>
 
-    @if (session()->has('message'))
-        <div class="p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl flex justify-between items-center shadow-sm">
-            <span class="font-medium text-sm">{{ session('message') }}</span>
-            <button wire:click="$set('message', null)" class="text-emerald-700 hover:text-emerald-900 font-bold">&times;</button>
-        </div>
-    @endif
-
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
             <thead class="table-header rounded-xl">
@@ -60,9 +53,8 @@
                                       <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                     </svg>
                                 </button>
-                                <button 
-                                    wire:click="deleteKategori({{ $kategori->id }})" 
-                                    wire:confirm="Yakin mau hapus kategori '{{ $kategori->nama_kategori }}' ini?"
+                                <button x-data="{}"
+                                    @click.prevent="Swal.fire({ title: 'Konfirmasi Hapus', text: 'Yakin mau hapus kategori {{ $kategori->nama_kategori }} ini?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#e53e3e', confirmButtonText: 'Ya, hapus!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.deleteKategori({{ $kategori->id }}) })"
                                     class="p-2 text-rose-500 bg-rose-50 hover:bg-rose-100 rounded-xl transition-all" 
                                     title="Hapus">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

@@ -11,9 +11,13 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
-        @vite(['resources/css/app.css'])
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased min-h-screen bg-white">
+        <!-- Flash Message for redirects -->
+        @if (session()->has('message'))
+            <div id="flash-message" data-type="success" data-message="{{ session('message') }}" class="hidden"></div>
+        @endif
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 px-4">
             <!-- Logo -->
             <div class="mb-6">

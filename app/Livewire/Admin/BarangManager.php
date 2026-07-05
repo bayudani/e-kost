@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Barang;
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\Barang;
 
 class BarangManager extends Component
 {
@@ -27,7 +27,7 @@ class BarangManager extends Component
     public function deleteBarang($id)
     {
         $barang = Barang::find($id);
-        
+
         if ($barang) {
             // Hapus gambar dari storage kalau ada (Opsional, tapi best practice)
             // if ($barang->foto && file_exists(storage_path('app/public/' . $barang->foto))) {
@@ -35,7 +35,7 @@ class BarangManager extends Component
             // }
 
             $barang->delete();
-            session()->flash('message', 'Sip! Data barang berhasil dihapus dari sistem!');
+            $this->dispatch('alert', type: 'success', message: 'Sip! Data barang berhasil dihapus dari sistem!');
         }
     }
 
@@ -44,17 +44,17 @@ class BarangManager extends Component
         // Ambil data barang sekalian sama relasinya (Eager Loading) biar nggak lemot (N+1 Query)
         // Terus filter kalau ada inputan pencarian
         $barangs = Barang::with(['kategori', 'user'])
-            ->when($this->search, function($query) {
-                $query->where('nama_barang', 'like', '%' . $this->search . '%')
-                      ->orWhereHas('user', function($q) {
-                          $q->where('name', 'like', '%' . $this->search . '%');
-                      });
+            ->when($this->search, function ($query) {
+                $query->where('nama_barang', 'like', '%'.$this->search.'%')
+                    ->orWhereHas('user', function ($q) {
+                        $q->where('name', 'like', '%'.$this->search.'%');
+                    });
             })
             ->latest()
             ->paginate(10);
 
         return view('livewire.admin.barang-manager', [
-            'barangs' => $barangs
+            'barangs' => $barangs,
         ]);
     }
 }

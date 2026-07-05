@@ -47,6 +47,15 @@
                     </a>
                 </div>
 
+            @elseif($expired)
+                <div class="text-center p-8 sm:p-12 bg-rose-50 rounded-2xl border border-rose-200 shadow-md animate-in zoom-in-95 duration-300">
+                    <div class="w-20 h-20 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-rose-700 tracking-tight mb-2">Waktu Pembayaran Habis!</h2>
+                    <p class="text-sm font-medium text-rose-600/80">Batas waktu pembayaran 24 jam telah lewat. Pesanan ini otomatis dibatalkan.</p>
+                </div>
+
             @elseif($transaksi->status_transaksi === 'Menunggu Pembayaran')
                 @if($transaksi->metode_pembayaran === 'COD')
                     <div class="p-8 sm:p-10 bg-emerald-50 rounded-2xl border border-emerald-200 text-center shadow-md">
@@ -82,7 +91,7 @@
                                     let diff = this.expiry - new Date().getTime();
                                     if (diff < 0) {
                                         this.remaining = 'WAKTU HABIS';
-                                        window.location.reload();
+                                        $wire.checkExpired();
                                         return;
                                     }
                                     let h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));

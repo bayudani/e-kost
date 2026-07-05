@@ -8,15 +8,6 @@
         </div>
     </div>
 
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-sm font-medium shadow-sm animate-in fade-in slide-in-from-top-4 duration-300">
-            <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            {{ session('message') }}
-        </div>
-    @endif
-
     <div class="space-y-5">
         @forelse($transaksis as $trx)
             <div class="card card-hover">
@@ -100,7 +91,7 @@
                     </a>
 
                     @if(($trx->status_transaksi === 'Diverifikasi' || ($trx->metode_pembayaran === 'COD' && $trx->status_transaksi === 'Menunggu Pembayaran')) && $trx->status_transaksi !== 'Diproses')
-                        <button wire:click="konfirmasiPenyerahan({{ $trx->id }})" wire:confirm="Pastikan Anda telah menyerahkan barang kepada pembeli. Lanjutkan konfirmasi?" 
+                        <button x-data="{}" @click.prevent="Swal.fire({ title: 'Konfirmasi Penyerahan', text: 'Pastikan Anda telah menyerahkan barang kepada pembeli. Lanjutkan konfirmasi?', icon: 'question', showCancelButton: true, confirmButtonColor: '#3b82f6', confirmButtonText: 'Ya, konfirmasi!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.konfirmasiPenyerahan({{ $trx->id }}) })" 
                            class="btn-primary text-sm w-full sm:w-auto">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                             Konfirmasi Penyerahan

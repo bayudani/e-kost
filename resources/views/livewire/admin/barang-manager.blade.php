@@ -22,20 +22,6 @@
         </div>
     </div>
 
-    @if (session()->has('message'))
-        <div class="flex items-center justify-between p-3.5 sm:p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl shadow-sm animate-in fade-in slide-in-from-top-4 duration-300">
-            <div class="flex items-center gap-3">
-                <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span class="text-xs sm:text-sm font-medium">{{ session('message') }}</span>
-            </div>
-            <button wire:click="$set('message', null)" class="text-emerald-500 hover:text-emerald-700 transition-colors p-1">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-    @endif
-
     <div class="table-container">
         <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left border-collapse whitespace-nowrap min-w-[900px]">
@@ -106,8 +92,8 @@
 
                             <td class="px-4 sm:px-6 py-3 sm:py-4">
                                 <div class="flex items-center justify-center">
-                                    <button wire:click="deleteBarang({{ $item->id }})" 
-                                        wire:confirm="Yakin Admin mau hapus barang '{{ $item->nama_barang }}' dari sistem secara permanen?"
+                                    <button x-data="{}"
+                                        @click.prevent="Swal.fire({ title: 'Konfirmasi Hapus', text: 'Yakin Admin mau hapus barang {{ $item->nama_barang }} dari sistem secara permanen?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#e53e3e', confirmButtonText: 'Ya, hapus!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.deleteBarang({{ $item->id }}) })"
                                         class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all" 
                                         title="Hapus Barang">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">

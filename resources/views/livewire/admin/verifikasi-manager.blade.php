@@ -14,22 +14,7 @@
         </div>
     </div>
 
-    <!-- Alert Messages -->
-    @if (session()->has('message'))
-        <div class="flex items-center justify-between p-3.5 sm:p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl shadow-sm animate-in fade-in slide-in-from-top-4 duration-300">
-            <div class="flex items-center gap-3">
-                <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span class="text-xs sm:text-sm font-medium">{{ session('message') }}</span>
-            </div>
-            <button wire:click="$set('message', null)" class="text-emerald-500 hover:text-emerald-700 transition-colors p-1">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-    @endif
-
-    <!-- 🌟 Card List Section 🌟 -->
+    <!-- Card List Section -->
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
         @forelse ($transaksis as $item)
             <div class="card card-hover flex flex-col">
@@ -98,12 +83,12 @@
                 <!-- Tombol Action (Bawah) -->
                 <div class="p-3 border-t border-slate-100 bg-slate-50/50 flex gap-2">
                     @if($item->status_transaksi === 'Menunggu Verifikasi' && $item->bukti_transfer)
-                        <button wire:click="tolak({{ $item->id }})" wire:confirm="Yakin ingin menolak bukti pembayaran ini? Pembeli akan diminta mengunggah ulang." 
+                        <button x-data="{}" @click.prevent="Swal.fire({ title: 'Konfirmasi Tolak', text: 'Yakin ingin menolak bukti pembayaran ini? Pembeli akan diminta mengunggah ulang.', icon: 'warning', showCancelButton: true, confirmButtonColor: '#e53e3e', confirmButtonText: 'Ya, tolak!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.tolak({{ $item->id }}) })" 
                             class="flex-1 py-2.5 bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 rounded-xl transition-all text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             Tolak
                         </button>
-                        <button wire:click="terima({{ $item->id }})" wire:confirm="Yakin validasi bukti ini benar? Status akan berubah menjadi Diverifikasi."
+                        <button x-data="{}" @click.prevent="Swal.fire({ title: 'Konfirmasi Validasi', text: 'Yakin validasi bukti ini benar? Status akan berubah menjadi Diverifikasi.', icon: 'question', showCancelButton: true, confirmButtonColor: '#10b981', confirmButtonText: 'Ya, valid!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.terima({{ $item->id }}) })"
                             class="flex-1 py-2.5 bg-emerald-600 border border-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition-all text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm hover:shadow-emerald-500/20">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                             Terima Valid
@@ -169,7 +154,7 @@
                 
                 @if($cekStatus === 'Menunggu Verifikasi')
                     <div class="px-5 py-4 border-t border-slate-100 bg-white flex flex-col-reverse sm:flex-row justify-end gap-3 flex-shrink-0">
-                        <button wire:click="tolak" wire:confirm="Tolak bukti ini dan minta pembeli upload ulang?" class="btn-secondary text-sm w-full sm:w-auto">
+                        <button x-data="{}" @click.prevent="Swal.fire({ title: 'Konfirmasi Tolak', text: 'Tolak bukti ini dan minta pembeli upload ulang?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#e53e3e', confirmButtonText: 'Ya, tolak!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.tolak() })" class="btn-secondary text-sm w-full sm:w-auto">
                             Tolak Bukti
                         </button>
                         <button wire:click="terima" class="btn-success text-sm w-full sm:w-auto">

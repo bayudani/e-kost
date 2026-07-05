@@ -2,8 +2,8 @@
 
 namespace App\Livewire\Pembeli;
 
-use Livewire\Component;
 use App\Models\Transaksi;
+use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class Pembayaran extends Component
@@ -11,25 +11,35 @@ class Pembayaran extends Component
     use WithFileUploads;
 
     public $transaksi;
+
     public $bukti_transfer;
 
-    public function mount($id) 
+    public $expired = false;
+
+    public function mount($id)
     {
         $this->transaksi = Transaksi::with('barang')->findOrFail($id);
 
-        // Cek Expiry khusus untuk metode TRANSFER
-        if ($this->transaksi->metode_pembayaran === 'Transfer' && 
-            $this->transaksi->status_transaksi === 'Menunggu Pembayaran') {
-            
-            // PERBAIKAN LOGIC: Gunakan isPast() agar presisi hitungannya sampai ke detik
-            if ($this->transaksi->created_at->addHours(24)->isPast()) {
-                $this->transaksi->update(['status_transaksi' => 'Dibatalkan']);
-            }
+        if ($this->transaksi->created_at->addHours(24)->isPast()) {
+            $this->expired = true;
+        }
+
+        if ($this->transaksi->metode_pembayaran === 'Transfer' &&
+            $this->transaksi->status_transaksi === 'Menunggu Pembayaran' &&
+            $this->expired) {
+            $this->transaksi->update(['status_transaksi' => 'Dibatalkan']);
+            $this->transaksi->refresh();
         }
     }
 
     public function uploadBukti()
     {
+        if ($this->expired || $this->transaksi->status_transaksi !== 'Menunggu Pembayaran') {
+            session()->flash('message', 'Transaksi sudah tidak aktif.');
+
+            return redirect()->route('pembeli.status');
+        }
+
         $this->validate([
             'bukti_transfer' => 'required|image|max:2048',
         ]);
@@ -39,11 +49,23 @@ class Pembayaran extends Component
         $this->transaksi->update([
             'bukti_transfer' => $path,
             // PERBAIKAN: Setelah upload, status harus ganti biar admin ngecek, bukan nunggu dibayar lagi
-            'status_transaksi' => 'Menunggu Verifikasi' 
+            'status_transaksi' => 'Menunggu Verifikasi',
         ]);
 
         session()->flash('message', 'Bukti berhasil diupload! Tunggu admin verifikasi ya.');
+
         return redirect()->route('pembeli.status');
+    }
+
+    public function checkExpired()
+    {
+        if ($this->transaksi->status_transaksi !== 'Menunggu Pembayaran') {
+            return;
+        }
+
+        $this->transaksi->update(['status_transaksi' => 'Dibatalkan']);
+        $this->transaksi->refresh();
+        $this->expired = true;
     }
 
     public function render()

@@ -9,16 +9,29 @@ use Livewire\WithPagination;
 class User extends Component
 {
     use WithPagination;
-    
+
     protected $paginationTheme = 'tailwind';
 
     // State untuk Modal View
     public $isViewModalOpen = false;
-    
+
     // Properties user
-    public $user_id, $name, $email, $role;
+    public $user_id;
+
+    public $name;
+
+    public $email;
+
+    public $role;
+
     // Properties tambahan khusus penjual
-    public $no_hp, $nama_bank, $no_rekening, $atas_nama;
+    public $no_hp;
+
+    public $nama_bank;
+
+    public $no_rekening;
+
+    public $atas_nama;
 
     /**
      * Buka modal untuk melihat detail pengguna (Read-Only)
@@ -26,12 +39,12 @@ class User extends Component
     public function viewUser($id)
     {
         $user = UserModel::findOrFail($id);
-        
+
         $this->user_id = $user->id;
         $this->name = $user->name;
         $this->email = $user->email;
         $this->role = $user->role;
-        
+
         // Data rekening
         $this->no_hp = $user->no_hp;
         $this->nama_bank = $user->nama_bank;
@@ -45,12 +58,13 @@ class User extends Component
     {
         // Jangan biarkan admin menghapus dirinya sendiri (opsional tapi best practice)
         if (auth()->id() == $id) {
-            session()->flash('message', 'Tidak dapat menghapus akun Anda sendiri.');
+            $this->dispatch('alert', type: 'warning', message: 'Tidak dapat menghapus akun Anda sendiri.');
+
             return;
         }
 
-        User::findOrFail($id)->delete();
-        session()->flash('message', 'Pengguna berhasil dihapus.');
+        UserModel::findOrFail($id)->delete();
+        $this->dispatch('alert', type: 'success', message: 'Pengguna berhasil dihapus.');
     }
 
     public function closeModal()
@@ -62,7 +76,7 @@ class User extends Component
     public function render()
     {
         return view('livewire.admin.user', [
-            'users' => UserModel::latest()->paginate(10)
+            'users' => UserModel::latest()->paginate(10),
         ]);
     }
 }

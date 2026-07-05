@@ -82,7 +82,7 @@
                     @endif
 
                     @if($trx->status_transaksi === 'Diproses' || ($trx->status_transaksi !== 'Menunggu Pembayaran' && $trx->metode_pembayaran === 'COD'))
-                        <button wire:click="konfirmasiTerima({{ $trx->id }})" wire:confirm="Pastikan barang sudah Anda terima dan sesuai dengan deskripsi pesanan. Lanjutkan?" class="btn-success text-sm w-full sm:w-auto">
+                        <button x-data="{}" @click.prevent="Swal.fire({ title: 'Konfirmasi Penerimaan', text: 'Pastikan barang sudah Anda terima dan sesuai dengan deskripsi pesanan. Lanjutkan?', icon: 'question', showCancelButton: true, confirmButtonColor: '#10b981', confirmButtonText: 'Ya, terima!', cancelButtonText: 'Batal' }).then((r) => { if (r.isConfirmed) $wire.konfirmasiTerima({{ $trx->id }}) })" class="btn-success text-sm w-full sm:w-auto">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                             Pesanan Diterima
                         </button>

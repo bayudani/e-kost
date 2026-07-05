@@ -8,13 +8,6 @@
         </div>
     </div>
 
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl text-sm font-medium shadow-sm animate-in fade-in slide-in-from-top-4 duration-300">
-            <svg class="w-5 h-5 text-emerald-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            {{ session('message') }}
-        </div>
-    @endif
-
     <div class="card">
         <div class="p-6 sm:p-8 border-b border-slate-100 flex items-center gap-4 bg-gradient-to-r from-slate-50/80 to-white">
             <div class="h-16 w-16 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-600 flex items-center justify-center font-black text-2xl shadow-inner border border-blue-200">

@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Kategori;
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\Kategori;
 
 class KategoriManager extends Component
 {
@@ -14,9 +14,13 @@ class KategoriManager extends Component
 
     // State Variables for Modal
     public $isModalOpen = false;
+
     public $kategori_id;
+
     public $nama_kategori;
+
     public $jenis_kategori;
+
     public $modalTitle = 'Tambah Kategori';
 
     /**
@@ -35,7 +39,7 @@ class KategoriManager extends Component
     public function editKategori($id)
     {
         $kategori = Kategori::findOrFail($id);
-        
+
         $this->kategori_id = $kategori->id;
         $this->nama_kategori = $kategori->nama_kategori;
         $this->jenis_kategori = $kategori->jenis_kategori; // kalau sesuai dgn schema 'elektronik', 'non elektronik'
@@ -53,7 +57,7 @@ class KategoriManager extends Component
         $this->validate([
             'nama_kategori' => 'required|string|max:100',
             // kalau di database lu ada kolom jenis_kategori, uncomment dibawah
-            // 'jenis_kategori' => 'required|in:elektronik,non elektronik', 
+            // 'jenis_kategori' => 'required|in:elektronik,non elektronik',
         ]);
 
         Kategori::updateOrCreate(
@@ -65,9 +69,9 @@ class KategoriManager extends Component
         );
 
         $this->closeModal();
-        
+
         $msg = $this->kategori_id ? 'Kategori berhasil diupdate!' : 'Kategori baru berhasil ditambahin!';
-        session()->flash('message', $msg);
+        $this->dispatch('alert', type: 'success', message: $msg);
     }
 
     /**
@@ -87,15 +91,16 @@ class KategoriManager extends Component
         $kategori = Kategori::find($id);
         if ($kategori) {
             $kategori->delete();
-            session()->flash('message', 'Mantap! Data kategori berhasil dihapus!');
+            $this->dispatch('alert', type: 'success', message: 'Mantap! Data kategori berhasil dihapus!');
         }
     }
 
     public function render()
     {
         $kategoris = Kategori::latest()->paginate(10);
+
         return view('livewire.admin.kategori-manager', [
-            'kategoris' => $kategoris
+            'kategoris' => $kategoris,
         ]);
     }
 }

@@ -2,24 +2,42 @@
 
 namespace App\Livewire\Penjual;
 
-use Livewire\Component;
-use Livewire\WithPagination;
-use Livewire\WithFileUploads;
 use App\Models\Barang;
 use App\Models\Kategori;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Livewire\Component;
+use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 
 class BarangManager extends Component
 {
-    use WithPagination, WithFileUploads;
+    use WithFileUploads, WithPagination;
 
     protected $paginationTheme = 'tailwind';
 
     public $isModalOpen = false;
+
     public $isEditMode = false;
-    public $barang_id, $nama_barang, $deskripsi, $kondisi_barang, $harga, $kategori_id, $foto, $old_foto, $status;
-    
+
+    public $barang_id;
+
+    public $nama_barang;
+
+    public $deskripsi;
+
+    public $kondisi_barang;
+
+    public $harga;
+
+    public $kategori_id;
+
+    public $foto;
+
+    public $old_foto;
+
+    public $status;
+
     public $search = '';
 
     protected function rules()
@@ -61,7 +79,7 @@ class BarangManager extends Component
     public function editBarang($id)
     {
         $barang = Barang::where('id', $id)->where('user_id', Auth::id())->firstOrFail();
-        
+
         $this->barang_id = $id;
         $this->nama_barang = $barang->nama_barang;
         $this->deskripsi = $barang->deskripsi;
@@ -70,7 +88,7 @@ class BarangManager extends Component
         $this->kategori_id = $barang->kategori_id;
         $this->status = $barang->status;
         $this->old_foto = $barang->foto;
-        
+
         $this->isEditMode = true;
         $this->isModalOpen = true;
     }
@@ -80,14 +98,14 @@ class BarangManager extends Component
         $this->validate();
 
         $data = [
-            'nama_barang'    => $this->nama_barang,
-            'deskripsi'      => $this->deskripsi,
+            'nama_barang' => $this->nama_barang,
+            'deskripsi' => $this->deskripsi,
             'kondisi_barang' => $this->kondisi_barang,
-            'harga'          => $this->harga,
-            'kategori_id'    => $this->kategori_id,
-            'user_id'        => Auth::id(),
+            'harga' => $this->harga,
+            'kategori_id' => $this->kategori_id,
+            'user_id' => Auth::id(),
             // Kalau barang baru, statusnya 'tersedia'. Kalau edit, biarin pake status lamanya.
-            'status'         => $this->isEditMode ? $this->status : 'tersedia',
+            'status' => $this->isEditMode ? $this->status : 'tersedia',
         ];
 
         if ($this->foto) {
@@ -99,16 +117,18 @@ class BarangManager extends Component
 
         Barang::updateOrCreate(['id' => $this->barang_id], $data);
 
-        session()->flash('message', $this->isEditMode ? 'Data barang berhasil diperbarui! 🚀' : 'Barang baru berhasil diposting! 🔥');
+        $this->dispatch('alert', type: 'success', message: $this->isEditMode ? 'Data barang berhasil diperbarui!' : 'Barang baru berhasil diposting!');
         $this->closeModal();
     }
 
     public function deleteBarang($id)
     {
         $barang = Barang::where('id', $id)->where('user_id', Auth::id())->firstOrFail();
-        if ($barang->foto) { Storage::disk('public')->delete($barang->foto); }
+        if ($barang->foto) {
+            Storage::disk('public')->delete($barang->foto);
+        }
         $barang->delete();
-        session()->flash('message', 'Barang ini udah dihapus');
+        $this->dispatch('alert', type: 'success', message: 'Barang berhasil dihapus!');
     }
 
     public function render()
@@ -116,9 +136,9 @@ class BarangManager extends Component
         return view('livewire.penjual.barang-manager', [
             'kategoris' => Kategori::all(),
             'barangs' => Barang::where('user_id', Auth::id())
-                ->where('nama_barang', 'like', '%' . $this->search . '%')
+                ->where('nama_barang', 'like', '%'.$this->search.'%')
                 ->latest()
-                ->paginate(5)
+                ->paginate(5),
         ]);
     }
 }

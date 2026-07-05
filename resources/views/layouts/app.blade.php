@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @livewireStyles
 </head>
@@ -81,6 +81,11 @@
                     </div>
                 </div>
             @endif
+            @endif
+
+            <!-- Flash Message for redirects -->
+            @if (session()->has('message'))
+                <div id="flash-message" data-type="success" data-message="{{ session('message') }}" class="hidden"></div>
             @endif
 
             <!-- Page Content -->

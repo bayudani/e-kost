@@ -2,16 +2,21 @@
 
 namespace App\Livewire\Profil;
 
-use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class Profil extends Component
 {
     public $name;
+
     public $email;
+
     public $no_hp;
+
     public $nama_bank;
+
     public $no_rekening;
+
     public $atas_nama;
 
     public function mount()
@@ -44,7 +49,7 @@ class Profil extends Component
             'atas_nama' => $this->atas_nama,
         ]);
 
-        session()->flash('message', 'Mantap! Profil berhasil diperbarui.');
+        $this->dispatch('alert', type: 'success', message: 'Profil berhasil diperbarui.');
     }
 
     public function render()
