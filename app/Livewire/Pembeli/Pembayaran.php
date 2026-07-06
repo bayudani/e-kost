@@ -27,6 +27,7 @@ class Pembayaran extends Component
         if ($this->transaksi->metode_pembayaran === 'Transfer' &&
             $this->transaksi->status_transaksi === 'Menunggu Pembayaran' &&
             $this->expired) {
+            $this->transaksi->barang->update(['status' => 'tersedia']);
             $this->transaksi->update(['status_transaksi' => 'Dibatalkan']);
             $this->transaksi->refresh();
         }
@@ -63,6 +64,7 @@ class Pembayaran extends Component
             return;
         }
 
+        $this->transaksi->barang->update(['status' => 'tersedia']);
         $this->transaksi->update(['status_transaksi' => 'Dibatalkan']);
         $this->transaksi->refresh();
         $this->expired = true;
