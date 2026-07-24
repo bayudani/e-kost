@@ -49,8 +49,8 @@
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                         Data Kontak
                     </h4>
-                    @if(auth()->user()->role === 'penjual')
-                        <span class="status-badge bg-rose-50 text-rose-600 border-rose-200 text-[10px]">* Wajib untuk Penjual</span>
+                    @if(auth()->user()->role === 'user')
+                        <span class="status-badge bg-rose-50 text-rose-600 border-rose-200 text-[10px]">* Wajib diisi jika menjual barang</span>
                     @endif
                 </div>
                 
@@ -61,7 +61,7 @@
                         @error('no_hp') <span class="text-rose-500 text-xs font-medium">{{ $message }}</span> @enderror
                     </div>
                     
-                    @if(auth()->user()->role === 'penjual')
+                    @if(auth()->user()->role === 'user')
                     <div class="space-y-1.5">
                         <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Nama Bank / E-Wallet</label>
                         <input type="text" wire:model="nama_bank" class="input-field" placeholder="Contoh: BCA / DANA / GoPay">

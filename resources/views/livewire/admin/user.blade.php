@@ -48,12 +48,10 @@
                             <td class="px-4 sm:px-6 py-3 sm:py-4">
                                 <span class="status-badge
                                     {{ $user->role === 'admin' ? 'bg-purple-50 text-purple-700 border-purple-200' : '' }}
-                                    {{ $user->role === 'penjual' ? 'bg-blue-50 text-blue-700 border-blue-200' : '' }}
-                                    {{ $user->role === 'pembeli' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : '' }}">
+                                    {{ $user->role === 'user' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : '' }}">
                                     <span class="badge-dot
                                         {{ $user->role === 'admin' ? 'bg-purple-500' : '' }}
-                                        {{ $user->role === 'penjual' ? 'bg-blue-500' : '' }}
-                                        {{ $user->role === 'pembeli' ? 'bg-emerald-500' : '' }}"></span>
+                                        {{ $user->role === 'user' ? 'bg-emerald-500' : '' }}"></span>
                                     {{ $user->role }}
                                 </span>
                             </td>
@@ -130,8 +128,8 @@
                         </div>
                     </div>
 
-                    <!-- Jika Penjual, tampilkan data rekening -->
-                    @if($role === 'penjual')
+                    <!-- Data Rekening (untuk semua user) -->
+                    @if($role === 'user')
                         <div>
                             <h4 class="text-xs font-bold text-slate-800 mb-3 flex items-center gap-2 uppercase tracking-wider">
                                 <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>

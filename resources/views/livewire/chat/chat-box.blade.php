@@ -8,10 +8,10 @@
             
             <div class="glass-header px-5 py-5 border-b border-slate-100 flex-shrink-0">
                 <h2 class="text-lg font-bold text-slate-800 tracking-tight">
-                    {{ auth()->user()->role === 'penjual' ? 'Pesan Pelanggan' : 'Chat Penjual' }}
+                    Chat
                 </h2>
                 <p class="text-[11px] font-medium text-slate-500 mt-0.5">
-                    {{ auth()->user()->role === 'penjual' ? 'Komunikasi dengan pembeli' : 'Komunikasi dengan penjual' }}
+                    Komunikasi dengan lawan bicara
                 </p>
             </div>
 

@@ -13,7 +13,7 @@ const Toast = Swal.mixin({
     }
 })
 
-document.addEventListener('alert', function(event) {
+window.addEventListener('alert', function(event) {
     const { type, message } = event.detail
     const iconMap = { success: 'success', error: 'error', warning: 'warning', info: 'info' }
     Toast.fire({ icon: iconMap[type] || 'info', title: message })

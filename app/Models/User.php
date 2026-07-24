@@ -81,4 +81,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Transaksi::class, 'id_penjual');
     }
+
+    // Relasi ke keranjang
+    public function keranjangs()
+    {
+        return $this->hasMany(Keranjang::class, 'user_id');
+    }
 }

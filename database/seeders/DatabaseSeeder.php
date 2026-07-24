@@ -2,14 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Models\Barang;
+use App\Models\Chat;
+use App\Models\Kategori;
+use App\Models\Transaksi;
+use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
-use App\Models\Kategori;
-use App\Models\Barang;
-use App\Models\Transaksi;
-use App\Models\Chat;
-use Carbon\Carbon;
 
 class DatabaseSeeder extends Seeder
 {
@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ==========================================
-        // 1. BUAT DATA USER (Sesuai role di wireframe)
+        // 1. BUAT DATA USER (
         // ==========================================
         $admin = User::create([
             'name' => 'Admin KostPlace',
@@ -29,28 +29,28 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $penjual = User::create([
-            'name' => 'Ulla Shop', 
+            'name' => 'Ulla Shop',
             'email' => 'ulla@gmail.com',
             'password' => Hash::make('password'),
-            'role' => 'penjual',
+            'role' => 'user',
         ]);
 
         $pembeli = User::create([
-            'name' => 'Avrilla Rizki', 
+            'name' => 'Avrilla Rizki',
             'email' => 'rilla@gmail.com',
             'password' => Hash::make('password'),
-            'role' => 'pembeli',
+            'role' => 'user',
         ]);
 
         // ==========================================
         // 2. BUAT DATA KATEGORI
         // ==========================================
         $kategoriElektronik = Kategori::create([
-            'nama_kategori' => 'elektronik'
+            'nama_kategori' => 'elektronik',
         ]);
-        
+
         $kategoriNonElektronik = Kategori::create([
-            'nama_kategori' => 'non elektronik'
+            'nama_kategori' => 'non elektronik',
         ]);
 
         // ==========================================
@@ -106,7 +106,7 @@ class DatabaseSeeder extends Seeder
             'metode_pembayaran' => 'Transfer',
             'bukti_transfer' => 'bukti_tf_dummy.jpg',
             'tanggal_transaksi' => Carbon::now(),
-            'status_transaksi' => 'Diverifikasi', 
+            'status_transaksi' => 'Diverifikasi',
         ]);
         Transaksi::create([
             'id_barang' => $barang1->id,
@@ -115,10 +115,10 @@ class DatabaseSeeder extends Seeder
             'metode_pembayaran' => 'Transfer',
             'bukti_transfer' => 'bukti_tf_dummy.jpg',
             'tanggal_transaksi' => Carbon::now(),
-            'status_transaksi' => 'Menunggu Pembayaran', 
+            'status_transaksi' => 'Menunggu Pembayaran',
         ]);
 
-        // Transaksi 2: Via COD 
+        // Transaksi 2: Via COD
         Transaksi::create([
             'id_barang' => $barang2->id,
             'id_pembeli' => $pembeli->id,

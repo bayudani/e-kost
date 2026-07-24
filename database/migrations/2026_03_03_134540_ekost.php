@@ -50,12 +50,12 @@ return new class extends Migration
 
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
-            // Foreign Keys 
+            // Foreign Keys
             $table->foreignId('id_barang')->constrained('barangs')->onDelete('cascade');
             $table->foreignId('id_pembeli')->constrained('users')->onDelete('cascade');
             $table->foreignId('id_penjual')->constrained('users')->onDelete('cascade');
 
-            // Detail Transaksi 
+            // Detail Transaksi
             $table->enum('metode_pembayaran', ['COD', 'Transfer']);
             $table->string('bukti_transfer')->nullable();
             $table->dateTime('tanggal_transaksi');
@@ -65,7 +65,7 @@ return new class extends Migration
                 'Menunggu Verifikasi',
                 'Diverifikasi',
                 'Diproses',
-                'Selesai'
+                'Selesai',
             ])->default('Menunggu Pembayaran');
 
             $table->timestamps();

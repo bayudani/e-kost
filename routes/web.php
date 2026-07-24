@@ -11,14 +11,15 @@ use App\Livewire\Chat\ChatBox;
 use App\Livewire\Pembeli\Checkout;
 use App\Livewire\Pembeli\DetailBarang;
 use App\Livewire\Pembeli\KatalogBarang;
+use App\Livewire\Pembeli\KeranjangBarang;
 use App\Livewire\Pembeli\Pembayaran;
 use App\Livewire\Pembeli\RiwayatPembelian;
 use App\Livewire\Pembeli\StatusTransaksi;
 use App\Livewire\Penjual\BarangManager as PenjualBarangManager;
 use App\Livewire\Penjual\TransaksiManager as PenjualTransaksiManager;
 use App\Livewire\Profil\Profil;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -32,33 +33,24 @@ use Illuminate\Support\Facades\Artisan;
 */
 
 Route::get('/', function () {
-    $role = auth()->user()->role;
-
-    if ($role === 'admin') {
+    if (auth()->user()->role === 'admin') {
         return redirect()->route('admin.user');
-    } elseif ($role === 'penjual') {
-        return redirect()->route('penjual.barang');
-    } else {
-        // Default (pembeli atau guest)
-        return redirect()->route('pembeli.katalog');
     }
+
+    return redirect()->route('pembeli.katalog');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/dashboard', function () {
-    $role = auth()->user()->role;
-
-    if ($role === 'admin') {
+    if (auth()->user()->role === 'admin') {
         return redirect()->route('admin.user');
-    } elseif ($role === 'penjual') {
-        return redirect()->route('penjual.barang');
-    } else {
-        // Default (pembeli atau guest)
-        return redirect()->route('pembeli.katalog');
     }
+
+    return redirect()->route('pembeli.katalog');
 })->middleware(['auth', 'verified'])->name('dashboard');
 // 🛒 ================= ROUTE PEMBELI ================= 🛒
-Route::middleware(['auth', 'role:pembeli'])->prefix('pembeli')->name('pembeli.')->group(function () {
+Route::middleware(['auth'])->prefix('pembeli')->name('pembeli.')->group(function () {
     Route::get('/katalog', KatalogBarang::class)->name('katalog');
+    Route::get('/keranjang', KeranjangBarang::class)->name('keranjang');
     // detail
     Route::get('/detail/{id}', DetailBarang::class)->name('detail');
     Route::get('/checkout/{id}', Checkout::class)->name('checkout');
@@ -69,14 +61,14 @@ Route::middleware(['auth', 'role:pembeli'])->prefix('pembeli')->name('pembeli.')
     Route::get('/chat', ChatBox::class)->name('chat');
 });
 
-//  ================= ROUTE PENJUAL ================= 
-Route::middleware(['auth', 'role:penjual'])->prefix('penjual')->name('penjual.')->group(function () {
+//  ================= ROUTE PENJUAL =================
+Route::middleware(['auth'])->prefix('penjual')->name('penjual.')->group(function () {
     Route::get('/kelola-barang', PenjualBarangManager::class)->name('barang');
     Route::get('/transaksi', PenjualTransaksiManager::class)->name('transaksi');
     Route::get('/chat', ChatBox::class)->name('chat');
 });
 
-//  ================= ROUTE ADMIN ================= 
+//  ================= ROUTE ADMIN =================
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/kelola-user', User::class)->name('user');
     Route::get('/kelola-kategori', KategoriManager::class)->name('kategori');
@@ -96,7 +88,8 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/bikin-storage-link', function () {
     Artisan::call('storage:link');
+
     return 'storage link berhasil dibuat!';
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

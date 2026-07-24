@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Chat;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ApiChatController extends Controller
@@ -15,7 +15,7 @@ class ApiChatController extends Controller
         $barangId = $request->barang_id;
         $receiverId = $request->receiver_id;
 
-        if (!$barangId || !$receiverId) {
+        if (! $barangId || ! $receiverId) {
             return response()->json([]);
         }
 
@@ -39,14 +39,14 @@ class ApiChatController extends Controller
                         ->where('id_penerima', $myId);
                 });
             })
-            ->oldest() 
+            ->oldest()
             ->get()
             ->map(function ($msg) {
                 return [
                     'id' => $msg->id,
                     'id_pengirim' => $msg->id_pengirim,
                     'pesan' => $msg->pesan,
-                    'time' => $msg->created_at->format('H:i')
+                    'time' => $msg->created_at->format('H:i'),
                 ];
             });
 
@@ -65,8 +65,8 @@ class ApiChatController extends Controller
         $chat = Chat::create([
             'id_pengirim' => Auth::id(),
             'id_penerima' => $request->receiver_id,
-            'id_barang'   => $request->barang_id,
-            'pesan'       => $request->pesan,
+            'id_barang' => $request->barang_id,
+            'pesan' => $request->pesan,
         ]);
 
         return response()->json(['status' => 'success']);

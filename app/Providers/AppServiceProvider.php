@@ -2,10 +2,11 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
-use Livewire\Livewire; 
-use Illuminate\Support\Facades\Route;
+use Livewire\Livewire;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -26,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
         // Mengubah URL script agar tidak berakhiran ".js"
         // Vercel tidak akan memblokirnya lagi dan akan meneruskannya ke Laravel
         Livewire::setScriptRoute(function ($handle) {
-            return Route::get('/livewire/livewire-script', $handle); 
+            return Route::get('/livewire/livewire-script', $handle);
         });
 
         // Pastikan update route juga aman

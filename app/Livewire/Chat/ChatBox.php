@@ -2,12 +2,12 @@
 
 namespace App\Livewire\Chat;
 
-use Livewire\Component;
-use App\Models\Chat;
 use App\Models\Barang;
+use App\Models\Chat;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Url;
+use Livewire\Component;
 
 class ChatBox extends Component
 {
@@ -23,7 +23,7 @@ class ChatBox extends Component
     {
         $this->selectedBarangId = $barangId;
         $this->receiverId = $partnerId;
-        
+
         // Panggil AlpineJS untuk mulai Load & Polling data
         $this->dispatch('chat-selected', barangId: $barangId, partnerId: $partnerId);
     }
@@ -34,15 +34,16 @@ class ChatBox extends Component
 
         // Load list sidebar tetap via Livewire
         $conversations = Chat::with(['barang', 'pengirim', 'penerima'])
-            ->where(function($query) use ($myId) {
+            ->where(function ($query) use ($myId) {
                 $query->where('id_pengirim', $myId)
-                      ->orWhere('id_penerima', $myId);
+                    ->orWhere('id_penerima', $myId);
             })
             ->latest()
             ->get()
-            ->groupBy(function($item) use ($myId) {
+            ->groupBy(function ($item) use ($myId) {
                 $partnerId = ($item->id_pengirim == $myId) ? $item->id_penerima : $item->id_pengirim;
-                return $item->id_barang . '-' . $partnerId;
+
+                return $item->id_barang.'-'.$partnerId;
             });
 
         $activeBarang = null;
@@ -55,8 +56,8 @@ class ChatBox extends Component
 
         return view('livewire.chat.chat-box', [
             'conversations' => $conversations,
-            'activeBarang'  => $activeBarang,
-            'activePartner' => $activePartner
+            'activeBarang' => $activeBarang,
+            'activePartner' => $activePartner,
         ]);
     }
 }

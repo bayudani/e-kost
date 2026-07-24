@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Pembeli;
 
+use App\Models\Transaksi;
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\Transaksi;
 
 class RiwayatPembelian extends Component
 {
@@ -23,7 +23,7 @@ class RiwayatPembelian extends Component
             ->paginate(5);
 
         return view('livewire.pembeli.riwayat-pembelian', [
-            'riwayats' => $riwayats
+            'riwayats' => $riwayats,
         ]);
     }
 }

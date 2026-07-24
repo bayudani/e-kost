@@ -122,7 +122,7 @@
 
                     <span class="flex-1 text-[14.5px]">{{ $menu['title'] }}</span>
 
-                    <!-- Badge Notification -->
+                    <!-- Badge Notification (Chat only) -->
                     @if(isset($menu['show_badge']) && $menu['show_badge'] && $unreadCount > 0)
                         <div class="flex items-center justify-center min-w-[24px] h-6 px-1.5 {{ $isActive ? 'bg-white text-blue-600' : 'bg-red-500 text-white' }} text-[11px] font-bold rounded-full shadow-sm relative">
                             {{ $unreadCount > 99 ? '99+' : $unreadCount }}

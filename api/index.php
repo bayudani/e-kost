@@ -7,11 +7,11 @@ $tmpFolders = [
     '/tmp/storage/framework/sessions',
     '/tmp/storage/logs',
     '/tmp/bootstrap/cache',
-    '/tmp/storage/app/livewire-tmp' 
+    '/tmp/storage/app/livewire-tmp',
 ];
 
 foreach ($tmpFolders as $folder) {
-    if (!is_dir($folder)) {
+    if (! is_dir($folder)) {
         mkdir($folder, 0755, true);
     }
 }
@@ -29,4 +29,4 @@ $_ENV['CACHE_DRIVER'] = 'array';
 $_ENV['LOG_CHANNEL'] = 'stderr';
 $_ENV['SESSION_DRIVER'] = 'cookie';
 
-require __DIR__ . '/../public/index.php';
+require __DIR__.'/../public/index.php';

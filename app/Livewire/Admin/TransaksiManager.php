@@ -2,9 +2,9 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\Transaksi;
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\Transaksi;
 
 class TransaksiManager extends Component
 {
@@ -27,18 +27,18 @@ class TransaksiManager extends Component
         // Ambil semua data transaksi, sekalian panggil relasinya (Eager Loading)
         // Biar query database-nya nggak lemot (N+1 problem)
         $transaksis = Transaksi::with(['barang', 'pembeli', 'penjual'])
-            ->when($this->search, function($query) {
+            ->when($this->search, function ($query) {
                 // Bisa nyari berdasarkan ID transaksi atau Nama Barang
-                $query->where('id', 'like', '%' . $this->search . '%')
-                      ->orWhereHas('barang', function($q) {
-                          $q->where('nama_barang', 'like', '%' . $this->search . '%');
-                      });
+                $query->where('id', 'like', '%'.$this->search.'%')
+                    ->orWhereHas('barang', function ($q) {
+                        $q->where('nama_barang', 'like', '%'.$this->search.'%');
+                    });
             })
             ->latest() // Urutin dari yang paling baru
             ->paginate(10);
 
         return view('livewire.admin.transaksi-manager', [
-            'transaksis' => $transaksis
+            'transaksis' => $transaksis,
         ]);
     }
 }

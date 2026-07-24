@@ -2,15 +2,16 @@
 
 namespace App\Livewire\Pembeli;
 
-use Livewire\Component;
 use App\Models\Barang;
 use App\Models\Transaksi;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Livewire\Component;
 
 class Checkout extends Component
 {
     public $barang;
+
     public $metode_pembayaran = 'Transfer';
 
     public function mount($id)
@@ -20,9 +21,7 @@ class Checkout extends Component
 
     public function buatPesanan()
     {
-        // Pake Database Transaction biar kalau satu gagal, semua batal (aman!)
         DB::transaction(function () {
-            // 1. Bikin data transaksi
             $transaksi = Transaksi::create([
                 'id_barang' => $this->barang->id,
                 'id_pembeli' => Auth::id(),
@@ -32,11 +31,6 @@ class Checkout extends Component
                 'status_transaksi' => 'Menunggu Pembayaran',
             ]);
 
-            // 2. 💡 UPDATE STATUS BARANG JADI TERJUAL
-            // Biar langsung ilang dari katalog dan nggak bisa dibeli orang lain
-            $this->barang->update(['status' => 'terjual']);
-
-            // Redirect ke halaman pembayaran
             return redirect()->route('pembeli.pembayaran', $transaksi->id);
         });
     }

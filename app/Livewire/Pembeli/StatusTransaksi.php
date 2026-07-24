@@ -10,7 +10,7 @@ class StatusTransaksi extends Component
     public function konfirmasiTerima($id)
     {
         $trx = Transaksi::findOrFail($id);
-        
+
         // Update status transaksi menjadi selesai
         $trx->update(['status_transaksi' => 'Selesai']);
 
@@ -21,7 +21,7 @@ class StatusTransaksi extends Component
 
         // Flash message menggunakan kata-kata yang lebih asik tapi tetap profesional
         session()->flash('message', 'Transaksi berhasil diselesaikan! Semoga barangnya awet dan bermanfaat ya.');
-        
+
         return redirect()->route('pembeli.riwayat');
     }
 
@@ -33,7 +33,7 @@ class StatusTransaksi extends Component
                 ->where('id_pembeli', auth()->id())
                 ->whereNotIn('status_transaksi', ['Selesai', 'Dibatalkan'])
                 ->latest()
-                ->get()
+                ->get(),
         ]);
     }
 }
