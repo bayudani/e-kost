@@ -32,32 +32,29 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    if (auth()->user()->role === 'admin') {
-        return redirect()->route('admin.user');
-    }
+// Halaman utama = Katalog Barang (public, tanpa login)
+Route::get('/', KatalogBarang::class)->name('home');
 
-    return redirect()->route('pembeli.katalog');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Detail barang (public, tanpa login)
+Route::get('/barang/{id}', DetailBarang::class)->name('barang.detail');
 
+// Dashboard (setelah login)
 Route::get('/dashboard', function () {
-    if (auth()->user()->role === 'admin') {
+    if (auth()->check() && auth()->user()->role === 'admin') {
         return redirect()->route('admin.user');
     }
 
-    return redirect()->route('pembeli.katalog');
+    return redirect()->route('home');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
 // 🛒 ================= ROUTE PEMBELI ================= 🛒
 Route::middleware(['auth'])->prefix('pembeli')->name('pembeli.')->group(function () {
-    Route::get('/katalog', KatalogBarang::class)->name('katalog');
     Route::get('/keranjang', KeranjangBarang::class)->name('keranjang');
-    // detail
     Route::get('/detail/{id}', DetailBarang::class)->name('detail');
     Route::get('/checkout/{id}', Checkout::class)->name('checkout');
     Route::get('/pembayaran/{id}', Pembayaran::class)->name('pembayaran');
     Route::get('/status-transaksi', StatusTransaksi::class)->name('status');
     Route::get('/riwayat', RiwayatPembelian::class)->name('riwayat');
-    // chat
     Route::get('/chat', ChatBox::class)->name('chat');
 });
 

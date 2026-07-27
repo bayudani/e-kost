@@ -4,7 +4,7 @@
     <div class="card">
         <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50/80 to-white rounded-t-2xl">
             <div class="flex items-center gap-3">
-                <a href="{{ route('pembeli.katalog') }}" class="p-2 -ml-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors">
+                <a href="{{ route('home') }}" class="p-2 -ml-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors">
                     <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 </a>
                 <h2 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">Keranjang Saya</h2>
@@ -25,7 +25,7 @@
                     </svg>
                     <h3 class="text-lg font-bold text-slate-800 mb-1">Keranjangmu kosong</h3>
                     <p class="text-slate-500 text-sm mb-4">Yuk cari barang preloved favoritmu!</p>
-                    <a href="{{ route('pembeli.katalog') }}" class="btn-primary text-sm">Lihat Katalog</a>
+                    <a href="{{ route('home') }}" class="btn-primary text-sm">Lihat Katalog</a>
                 </div>
             @else
                 <div class="space-y-3">

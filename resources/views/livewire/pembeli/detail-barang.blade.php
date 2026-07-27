@@ -3,11 +3,11 @@
 
     <div class="card p-6 sm:p-8">
         <div class="mb-6">
-            <a href="{{ route('pembeli.katalog') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors group">
+            <a href="{{ $this->isGuest ? route('home') : route('home') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors group">
                 <div class="p-1.5 rounded-lg bg-slate-50 group-hover:bg-blue-50 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 </div>
-                Kembali ke Katalog
+                {{ $this->isGuest ? 'Kembali ke Beranda' : 'Kembali ke Katalog' }}
             </a>
         </div>
         
@@ -85,7 +85,12 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 mt-8 pt-6 border-t border-slate-100">
-                    @if($this->isOwner)
+                    @if($this->isGuest)
+                        <a href="{{ route('login') }}" class="btn-primary text-sm w-full sm:flex-1 text-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+                            Masuk untuk Membeli
+                        </a>
+                    @elseif($this->isOwner)
                         <div class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
                             <p class="text-sm font-bold text-slate-500">Ini adalah barang jualanmu</p>
                             <p class="text-xs text-slate-400 mt-1">Kamu tidak bisa membeli barangmu sendiri.</p>

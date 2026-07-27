@@ -139,35 +139,48 @@
 
         <!-- Footer / User Profile & Logout -->
         <div class="mx-3 mb-3 mt-2 p-3 rounded-2xl bg-white border border-slate-200/60 shadow-sm space-y-2">
-            <!-- User Info -->
-            <a href="{{ route('profil') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group cursor-pointer">
-                <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold shadow-md flex-shrink-0 ring-2 ring-white">
-                    {{ substr(auth()->user()->name ?? 'G', 0, 1) }}
-                </div>
-                <div class="flex-1 overflow-hidden">
-                    <p class="text-sm font-semibold text-slate-800 truncate group-hover:text-blue-600 transition-colors">
-                        {{ auth()->user()->name ?? 'Guest User' }}
-                    </p>
-                    <p class="text-[11px] font-medium text-slate-400 truncate uppercase tracking-wider">
-                        {{ auth()->user()->role ?? 'Visitor' }}
-                    </p>
-                </div>
-                <svg class="w-4 h-4 text-slate-300 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-            </a>
-
-            <!-- Logout Button -->
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit"
-                    class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-slate-500 bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 rounded-xl transition-all duration-200 font-semibold text-sm group">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 group-hover:text-rose-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            @auth
+                <!-- User Info -->
+                <a href="{{ route('profil') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-all duration-200 group cursor-pointer">
+                    <div class="h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold shadow-md flex-shrink-0 ring-2 ring-white">
+                        {{ strtoupper(substr(auth()->user()->name ?? 'G', 0, 1)) }}
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <p class="text-sm font-semibold text-slate-800 truncate group-hover:text-blue-600 transition-colors">
+                            {{ auth()->user()->name ?? 'Guest User' }}
+                        </p>
+                        <p class="text-[11px] font-medium text-slate-400 truncate uppercase tracking-wider">
+                            {{ auth()->user()->role ?? 'Visitor' }}
+                        </p>
+                    </div>
+                    <svg class="w-4 h-4 text-slate-300 group-hover:text-blue-400 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                     </svg>
-                    Keluar
-                </button>
-            </form>
+                </a>
+
+                <!-- Logout Button -->
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit"
+                        class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-slate-500 bg-slate-50 border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 rounded-xl transition-all duration-200 font-semibold text-sm group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 group-hover:text-rose-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Keluar
+                    </button>
+                </form>
+            @else
+                <!-- Guest: Login & Register -->
+                <a href="{{ route('login') }}" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all duration-200 font-semibold text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                    </svg>
+                    Masuk
+                </a>
+                <a href="{{ route('register') }}" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-slate-600 bg-slate-50 border border-slate-200 hover:bg-slate-100 rounded-xl transition-all duration-200 font-semibold text-sm">
+                    Daftar Sekarang
+                </a>
+            @endauth
         </div>
 
     </aside>

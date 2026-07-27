@@ -21,6 +21,12 @@ class Sidebar extends Component
 
     public function getMenusProperty()
     {
+        if (! Auth::check()) {
+            return [
+                ['title' => 'Katalog Barang', 'route' => 'home', 'icon' => 'katalog'],
+            ];
+        }
+
         $role = Auth::user()->role ?? 'user';
         $prefix = request()->route()->getPrefix() ?? '';
 
@@ -42,13 +48,13 @@ class Sidebar extends Component
                 ['title' => 'Kelola Barang', 'route' => 'penjual.barang', 'icon' => 'barang'],
                 ['title' => 'Transaksi Masuk', 'route' => 'penjual.transaksi', 'icon' => 'transaksi'],
                 ['title' => 'Chat', 'route' => 'penjual.chat', 'icon' => 'chat', 'show_badge' => true],
-                ['title' => 'Kembali Belanja', 'route' => 'pembeli.katalog', 'icon' => 'katalog'],
+                ['title' => 'Kembali Belanja', 'route' => 'home', 'icon' => 'katalog'],
             ];
         }
         // Default → menu buyer/browsing
         else {
             $menus = [
-                ['title' => 'Katalog Barang', 'route' => 'pembeli.katalog', 'icon' => 'katalog'],
+                ['title' => 'Katalog Barang', 'route' => 'home', 'icon' => 'katalog'],
                 ['title' => 'Chat', 'route' => 'pembeli.chat', 'icon' => 'chat', 'show_badge' => true],
                 ['title' => 'Transaksi Saya', 'route' => 'pembeli.status', 'icon' => 'transaksi'],
                 ['title' => 'Riwayat', 'route' => 'pembeli.riwayat', 'icon' => 'riwayat'],

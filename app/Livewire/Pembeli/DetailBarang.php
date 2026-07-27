@@ -16,23 +16,39 @@ class DetailBarang extends Component
         $this->barang = Barang::with(['kategori', 'user'])->findOrFail($id);
     }
 
-    // Cek apakah user adalah pemilik barang
+    public function getIsGuestProperty()
+    {
+        return ! Auth::check();
+    }
+
     public function getIsOwnerProperty()
     {
+        if ($this->isGuest) {
+            return false;
+        }
+
         return Auth::id() === $this->barang->user_id;
     }
 
-    // Cek apakah barang sudah ada di keranjang
     public function getIsInCartProperty()
     {
+        if ($this->isGuest) {
+            return false;
+        }
+
         return Keranjang::where('user_id', Auth::id())
             ->where('barang_id', $this->barang->id)
             ->exists();
     }
 
-    // Tambah/hapus dari keranjang (toggle)
     public function toggleCart()
     {
+        if ($this->isGuest) {
+            session()->put('url.intended', url()->current());
+
+            return redirect()->route('login');
+        }
+
         $existing = Keranjang::where('user_id', Auth::id())
             ->where('barang_id', $this->barang->id)
             ->first();
@@ -51,11 +67,23 @@ class DetailBarang extends Component
 
     public function beliSekarang()
     {
+        if ($this->isGuest) {
+            session()->put('url.intended', url()->current());
+
+            return redirect()->route('login');
+        }
+
         return redirect()->route('pembeli.checkout', $this->barang->id);
     }
 
     public function hubungiPenjual()
     {
+        if ($this->isGuest) {
+            session()->put('url.intended', url()->current());
+
+            return redirect()->route('login');
+        }
+
         $barang = $this->barang;
 
         return redirect()->to(

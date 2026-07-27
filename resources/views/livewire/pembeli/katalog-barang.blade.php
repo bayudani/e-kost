@@ -31,7 +31,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         @forelse ($barangs as $item)
-            <a href="{{ route('pembeli.detail', $item->id) }}" class="card card-hover flex flex-col group">
+            <a href="{{ route('barang.detail', $item->id) }}" class="card card-hover flex flex-col group">
                 <div class="aspect-square bg-slate-100 relative overflow-hidden flex items-center justify-center rounded-t-2xl">
                     @if ($item->foto)
                         <img src="{{ asset('storage/' . $item->foto) }}" alt="{{ $item->nama_barang }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
@@ -53,11 +53,13 @@
                             {{ strtoupper(substr($item->user->name ?? 'U', 0, 1)) }}
                         </div>
                         <span class="text-xs font-medium text-slate-500 truncate">{{ $item->user->name ?? 'Unknown' }}</span>
-                        @if($item->user_id !== Auth::id())
-                            <button wire:click.stop="addToCart({{ $item->id }})" title="Tambah ke keranjang" class="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-                            </button>
-                        @endif
+                        @auth
+                            @if($item->user_id !== Auth::id())
+                                <button wire:click.stop="addToCart({{ $item->id }})" title="Tambah ke keranjang" class="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </button>
+                            @endif
+                        @endauth
                     </div>
                 </div>
             </a>
